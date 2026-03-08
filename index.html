@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <body oncontextmenu="return false;">
+    <script>
+      document.addEventListener("contextmenu", e => e.preventDefault());
+      document.addEventListener("selectstart", e => e.preventDefault());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUSURLU LÜKS | Instagram & TikTok İçerik Takvimi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4DF89;
+            --black: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --white: #FFFFFF;
+            --cream: #F5F0E8;
+            --instagram: #E4405F;
+            --tiktok: #000000;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 50%, #0A0A0A 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: patternMove 60s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        /* Header */
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--cream);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+        }
+
+        .platforms {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            animation: fadeInUp 1.5s ease-out 0.8s both;
+        }
+
+        .platform-badge {
+            padding: 1rem 2rem;
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+        }
+
+        .platform-badge.instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            border-color: transparent;
+            color: white;
+        }
+
+        .platform-badge.tiktok {
+            background: var(--black);
+            color: var(--gold);
+        }
+
+        .platform-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--cream);
+            opacity: 0.7;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .section-subtitle.visible {
+            opacity: 0.7;
+            transform: translateY(0);
+        }
+
+        /* Platform Strategy Cards */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .strategy-card {
+            background: linear-gradient(145deg, var(--charcoal), var(--black));
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .strategy-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .strategy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        }
+
+        .strategy-card.instagram::before {
+            background: linear-gradient(90deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .strategy-card.tiktok::before {
+            background: var(--white);
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+        .strategy-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .strategy-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .strategy-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .strategy-card li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .strategy-card li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        /* Content Calendar */
+        .calendar-container {
+            background: linear-gradient(145deg, var(--charcoal), var(--black));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 3rem;
+            margin: 3rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .calendar-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .week-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .week-tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+        }
+
+        .week-tab.active,
+        .week-tab:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .week-content {
+            display: none;
+        }
+
+        .week-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .day-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .day-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .day-card:hover {
+            border-color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .day-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .platform-tag {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .platform-tag.ig {
+            background: linear-gradient(45deg, #f09433, #dc2743);
+            color: white;
+        }
+
+        .platform-tag.tt {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .platform-tag.both {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .content-type {
+            font-size: 0.85rem;
+            color: var(--cream);
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .content-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .hashtag-preview {
+            font-size: 0.8rem;
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        /* Visual Concepts */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(145deg, var(--charcoal), var(--black));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .concept-card.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .concept-visual {
+            height: 300px;
+            background: linear-gradient(135deg, var(--charcoal), var(--black));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(212, 175, 55, 0.03) 10px,
+                rgba(212, 175, 55, 0.03) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .concept-content {
+            padding: 2rem;
+        }
+
+        .concept-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .concept-details {
+            margin: 1rem 0;
+        }
+
+        .concept-details h4 {
+            color: var(--cream);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.7;
+        }
+
+        .concept-details p {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Hashtag Cloud */
+        .hashtag-section {
+            background: linear-gradient(145deg, var(--charcoal), var(--black));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .hashtag-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hashtag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .hashtag {
+            padding: 0.5rem 1.5rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: var(--gold);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .hashtag:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        .hashtag.primary {
+            background: var(--gold);
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        /* Caption Examples */
+        .caption-container {
+            background: linear-gradient(145deg, var(--charcoal), var(--black));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-left: 4px solid var(--gold);
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+
+        .caption-container.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .caption-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .caption-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.3rem;
+        }
+
+        .caption-platform {
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .caption-text {
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--cream);
+            opacity: 0.9;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 6rem 2rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .cta-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.5rem 4rem;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            text-decoration: none;
+            margin: 1rem;
+        }
+
+        .cta-button:hover {
+            background: var(--gold);
+            color: var(--black);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--cream);
+            opacity: 0.5;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .day-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platforms {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            letter-spacing: 0.3em;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-text">YÜKLENİYOR</div>
+    </div>
+
+    <!-- Background -->
+    <div class="bg-animation"></div>
+
+    <!-- Header -->
+    <header>
+        <h1 class="logo">KUSURLU LÜKS</h1>
+        <p class="tagline">INSTAGRAM & TIKTOK İÇERİK TAKVİMİ</p>
+        <div class="platforms">
+            <div class="platform-badge instagram">INSTAGRAM</div>
+            <div class="platform-badge tiktok">TIKTOK</div>
+        </div>
+    </header>
+
+    <!-- Platform Strategies -->
+    <section id="strategies">
+        <h2 class="section-title">PLATFORM STRATEJİLERİ</h2>
+        <p class="section-subtitle">Her platform için optimize edilmiş yaklaşımlar</p>
+
+        <div class="strategy-grid">
+            <div class="strategy-card instagram">
+                <div class="strategy-icon">📸</div>
+                <h3>Instagram Stratejisi</h3>
+                <ul>
+                    <li><strong>Feed:</strong> Estetik kusurluluk, hikaye anlatımı</li>
+                    <li><strong>Stories:</strong> Günlük perde arkası, anketler, soru-cevap</li>
+                    <li><strong>Reels:</strong> 15-30 saniye, trend müzikler, ham çekimler</li>
+                    <li><strong>IGTV:</strong> Çalışan röportajları, detaylı hikayeler</li>
+                    <li><strong>Carousel:</strong> Before/after, adım adım süreçler</li>
+                </ul>
+                <p><strong>Post Sıklığı:</strong> Günde 2-3 post (1 feed + 5-10 story + 1 reels)</p>
+                <p><strong>En İyi Zaman:</strong> 09:00, 13:00, 20:00</p>
+            </div>
+
+            <div class="strategy-card tiktok">
+                <div class="strategy-icon">🎵</div>
+                <h3>TikTok Stratejisi</h3>
+                <ul>
+                    <li><strong>Format:</strong> 15-60 saniye, hızlı kurgu</li>
+                    <li><strong>Trendler:</strong> Güncel sesler ve challenge'lar</li>
+                    <li><strong>POV:</strong> "Bir gün otel çalışanı olarak"</li>
+                    <li><strong>Educational:</strong> "Bunu biliyor muydunuz?" serisi</li>
+                    <li><strong>Behind Scenes:</strong> Komik anlar, beklenmedik durumlar</li>
+                </ul>
+                <p><strong>Post Sıklığı:</strong> Günde 3-5 video</p>
+                <p><strong>En İyi Zaman:</strong> 07:00, 12:00, 16:00, 21:00</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Calendar -->
+    <section id="calendar">
+        <h2 class="section-title">4 HAFTALIK İÇERİK TAKVİMİ</h2>
+        <p class="section-subtitle">Hafta hafta detaylı içerik planı</p>
+
+        <div class="calendar-container">
+            <div class="week-tabs">
+                <button class="week-tab active" onclick="showWeek(1)">1. HAFTA</button>
+                <button class="week-tab" onclick="showWeek(2)">2. HAFTA</button>
+                <button class="week-tab" onclick="showWeek(3)">3. HAFTA</button>
+                <button class="week-tab" onclick="showWeek(4)">4. HAFTA</button>
+            </div>
+
+            <!-- Week 1 -->
+            <div class="week-content active" id="week1">
+                <h3 style="text-align: center; color: var(--gold); margin-bottom: 2rem; font-family: 'Playfair Display', serif;">TEMA: PERDE ARKASI KAOSU</h3>
+                <div class="day-grid">
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Pazartesi</span>
+                            <span class="platform-tag both">IG + TT</span>
+                        </div>
+                        <div class="content-type">🎬 REELS / TIKTOK</div>
+                        <div class="content-desc">"VIP misafir 1 saat erken geldi! Son dakika oda hazırlığı" - Hızlı time-lapse</div>
+                        <div class="hashtag-preview">#PerdeArkasi #OtelHayati #KusurluLuks</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Salı</span>
+                            <span class="platform-tag ig">Instagram</span>
+                        </div>
+                        <div class="content-type">📸 CAROUSEL</div>
+                        <div class="content-desc">"Bir çarşafın yolculuğu" - Çamaşırhane → Ütü → Oda (5 kare)</div>
+                        <div class="hashtag-preview">#GorunmeyenEmek #DetaylardaLüks</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Çarşamba</span>
+                            <span class="platform-tag tt">TikTok</span>
+                        </div>
+                        <div class="content-type">🎵 TREND SES</div>
+                        <div class="content-desc">POV: Şef tabağı 7. kez düzeltiyor - Komik abartılı versiyon</div>
+                        <div class="hashtag-preview">#OtelKomedi #ChefLife #Mükemmeliyet</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Perşembe</span>
+                            <span class="platform-tag both">IG + TT</span>
+                        </div>
+                        <div class="content-type">💬 STORY SERİSİ</div>
+                        <div class="content-desc">"Bugün resepsiyonda duyduklarımız" - Anonim komik istekler (anketli)</div>
+                        <div class="hashtag-preview">#MisafirHikayeleri #KomikAnlar</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Cuma</span>
+                            <span class="platform-tag ig">Instagram</span>
+                        </div>
+                        <div class="content-type">📸 FEED POST</div>
+                        <div class="content-desc">Dağınık kahvaltı masası - "Mükemmel bir sabahın dağınık kanıtı"</div>
+                        <div class="hashtag-preview">#KusurluAnlar #GerçekLüks #SabahKeyfi</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Cumartesi</span>
+                            <span class="platform-tag tt">TikTok</span>
+                        </div>
+                        <div class="content-type">🎬 DAY IN LIFE</div>
+                        <div class="content-desc">"Bir komidinin 12 saati" - Hızlı kurgu, trend müzik</div>
+                        <div class="hashtag-preview">#DayInLife #OtelÇalışanı #BehindScenes</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Pazar</span>
+                            <span class="platform-tag both">IG + TT</span>
+                        </div>
+                        <div class="content-type">🎥 CANLI YAYIN</div>
+                        <div class="content-desc">"Spa hazırlıkları" - Canlı temizlik ve hazırlık süreci</div>
+                        <div class="hashtag-preview">#CanlıYayın #SpaHazırlık #PazarRahatlığı</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 2 -->
+            <div class="week-content" id="week2">
+                <h3 style="text-align: center; color: var(--gold); margin-bottom: 2rem; font-family: 'Playfair Display', serif;">TEMA: ÇALIŞAN HİKAYELERİ</h3>
+                <div class="day-grid">
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Pazartesi</span>
+                            <span class="platform-tag ig">Instagram</span>
+                        </div>
+                        <div class="content-type">👤 PORTRAIT SERIES</div>
+                        <div class="content-desc">"20 yıllık komidimiz Ayşe'nin hikayesi" - Siyah-beyaz portre + alıntı</div>
+                        <div class="hashtag-preview">#ÇalışanHikayeleri #İnsanHikayeleri #Sadakat</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Salı</span>
+                            <span class="platform-tag tt">TikTok</span>
+                        </div>
+                        <div class="content-type">📚 BOOK CLUB</div>
+                        <div class="content-desc">"Gece güvenliğimizin okuduğu kitaplar" - Kitap önerileri serisi</div>
+                        <div class="hashtag-preview">#KitapÖnerisi #GeceVardiyası #Kültür</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Çarşamba</span>
+                            <span class="platform-tag both">IG + TT</span>
+                        </div>
+                        <div class="content-type">🎬 REELS</div>
+                        <div class="content-desc">"İlk günüm vs 5 yıl sonra" - Çalışan karşılaştırması</div>
+                        <div class="hashtag-preview">#İlkGün #Gelişim #KariyerYolculuğu</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Perşembe</span>
+                            <span class="platform-tag ig">Instagram</span>
+                        </div>
+                        <div class="content-type">💬 IGTV</div>
+                        <div class="content-desc">"Şefimizle 10 dakika" - Mutfak felsefesi ve tutku</div>
+                        <div class="hashtag-preview">#ŞefRöportajı #MutfakSırları #Tutku</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Cuma</span>
+                            <span class="platform-tag tt">TikTok</span>
+                        </div>
+                        <div class="content-type">🎵 DANCE TREND</div>
+                        <div class="content-desc">"Tüm departmanlar trend dans yapıyor" - Eğlenceli ekip videosu</div>
+                        <div class="hashtag-preview">#EkipRuhu #Dans #OtelAilesi</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Cumartesi</span>
+                            <span class="platform-tag ig">Instagram</span>
+                        </div>
+                        <div class="content-type">📸 CAROUSEL</div>
+                        <div class="content-desc">"Farklı departmanlardan 10 gülümseme" - Çalışan portreleri</div>
+                        <div class="hashtag-preview">#EkipFotoğrafı #Gülümseme #Birlikte</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Pazar</span>
+                            <span class="platform-tag both">IG + TT</span>
+                        </div>
+                        <div class="content-type">❓ SORU-CEVAP</div>
+                        <div class="content-desc">"Çalışanlara sorduk: En garip misafir isteği?" - Story + Reels</div>
+                        <div class="hashtag-preview">#SoruCevap #KomikAnılar #Misafir</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 3 -->
+            <div class="week-content" id="week3">
+                <h3 style="text-align: center; color: var(--gold); margin-bottom: 2rem; font-family: 'Playfair Display', serif;">TEMA: KUSURLU ANLAR</h3>
+                <div class="day-grid">
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Pazartesi</span>
+                            <span class="platform-tag both">IG + TT</span>
+                        </div>
+                        <div class="content-type">🍸 REELS</div>
+                        <div class="content-desc">"Havuz kenarında devrilen kokteyl" - Komik slow motion</div>
+                        <div class="hashtag-preview">#KazaAnı #Komik #TatilHalleri</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Salı</span>
+                            <span class="platform-tag ig">Instagram</span>
+                        </div>
+                        <div class="content-type">🛏️ FEED POST</div>
+                        <div class="content-desc">"Check-out sonrası dağınık oda" - "Yaşanmışlığın güzelliği"</div>
+                        <div class="hashtag-preview">#CheckOut #DağınıkOda #GerçekHayat</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Çarşamba</span>
+                            <span class="platform-tag tt">TikTok</span>
+                        </div>
+                        <div class="content-type">😴 POV</div>
+                        <div class="content-desc">"Spa'da uyuyakalmış misafir" - Komik POV (izinli)</div>
+                        <div class="hashtag-preview">#SpaKeyfi #Uyku #Rahatlık</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Perşembe</span>
+                            <span class="platform-tag both">IG + TT</span>
+                        </div>
+                        <div class="content-type">☕ STORY</div>
+                        <div class="content-desc">"Kahve döküldü! Ne yapmalı?" - Temizlik ekibinin hızlı müdahalesi</div>
+                        <div class="hashtag-preview">#HızlıÇözüm #Profesyonellik #Kahve</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Cuma</span>
+                            <span class="platform-tag ig">Instagram</span>
+                        </div>
+                        <div class="content-type">📸 CAROUSEL</div>
+                        <div class="content-desc">"Mükemmel olmayan 5 an" - Kusurlu ama güzel kareler</div>
+                        <div class="hashtag-preview">#KusurluGüzel #GerçekAnlar #Doğallık</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Cumartesi</span>
+                            <span class="platform-tag tt">TikTok</span>
+                        </div>
+                        <div class="content-type">🎬 FAIL COMPILATION</div>
+                        <div class="content-desc">"Bu hafta olan komik kazalar" - Eğlenceli derleme</div>
+                        <div class="hashtag-preview">#FailCompilation #Komik #Eğlence</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Pazar</span>
+                            <span class="platform-tag both">IG + TT</span>
+                        </div>
+                        <div class="content-type">💭 QUOTE</div>
+                        <div class="content-desc">"Mükemmellik sıkıcıdır" - İlham verici alıntı + görsel</div>
+                        <div class="hashtag-preview">#İlham #PazarMotivasyonu #Felsefe</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 4 -->
+            <div class="week-content" id="week4">
+                <h3 style="text-align: center; color: var(--gold); margin-bottom: 2rem; font-family: 'Playfair Display', serif;">TEMA: NEYİ GÖSTERMİYORUZ?</h3>
+                <div class="day-grid">
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Pazartesi</span>
+                            <span class="platform-tag both">IG + TT</span>
+                        </div>
+                        <div class="content-type">📊 BEFORE/AFTER</div>
+                        <div class="content-desc">"Bu mükemmel oda için 3 saat çalıştık" - Time-lapse</div>
+                        <div class="hashtag-preview">#BeforeAfter #Emek #Detaylar</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Salı</span>
+                            <span class="platform-tag ig">Instagram</span>
+                        </div>
+                        <div class="content-type">📸 CAROUSEL</div>
+                        <div class="content-desc">"1 fotoğraf için 200 kare çektik" - Seçim süreci</div>
+                        <div class="hashtag-preview">#Fotoğrafçılık #PerdeArkasi #Seçim</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Çarşamba</span>
+                            <span class="platform-tag tt">TikTok</span>
+                        </div>
+                        <div class="content-type">👥 TEAM WORK</div>
+                        <div class="content-desc">"Bu tabak için 12 kişi çalıştı" - Mutfak ekibi tanıtımı</div>
+                        <div class="hashtag-preview">#TakımÇalışması #Mutfak #Ekip</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Perşembe</span>
+                            <span class="platform-tag both">IG + TT</span>
+                        </div>
+                        <div class="content-type"> REELS</div>
+                        <div class="content-desc">"Görünmeyen 10 detay" - Hızlı kesmelerle gizli emekler</div>
+                        <div class="hashtag-preview">#GizliDetaylar #Emek #Lüks</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Cuma</span>
+                            <span class="platform-tag ig">Instagram</span>
+                        </div>
+                        <div class="content-type">💬 STORY SERİSİ</div>
+                        <div class="content-desc">"Bugün neler yaptık?" - Saat saat gün özeti</div>
+                        <div class="hashtag-preview">#GünÖzeti #Şeffaflık #Gerçek</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Cumartesi</span>
+                            <span class="platform-tag tt">TikTok</span>
+                        </div>
+                        <div class="content-type">🎵 TREND</div>
+                        <div class="content-desc">"Instagram vs Gerçek" trend'i - Komik karşılaştırma</div>
+                        <div class="hashtag-preview">#InstagramVsReal #Gerçek #Eğlence</div>
+                    </div>
+
+                    <div class="day-card">
+                        <div class="day-header">
+                            <span class="day-name">Pazar</span>
+                            <span class="platform-tag both">IG + TT</span>
+                        </div>
+                        <div class="content-type">🎥 CANLI YAYIN</div>
+                        <div class="content-desc">"Gece vardiyası turu" - Canlı otel turu</div>
+                        <div class="hashtag-preview">#CanlıYayın #GeceVardiyası #Tur</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Concepts -->
+    <section id="concepts">
+        <h2 class="section-title">GÖRSEL KONSEPT ÖRNEKLERİ</h2>
+        <p class="section-subtitle">Çekim için hazır kreatif fikirler</p>
+
+        <div class="concept-grid">
+            <div class="concept-card">
+                <div class="concept-visual">🛏️</div>
+                <div class="concept-content">
+                    <h3 class="concept-title">Dağınık Yatak Sanatı</h3>
+                    <div class="concept-details">
+                        <h4>Konsept:</h4>
+                        <p>Check-out sonrası yatak, üzerine bırakılmış gözlük, kitap, kahve fincanı</p>
+                        <h4>Çekim Açısı:</h4>
+                        <p>Üstten (flat lay), doğal ışık, hafif dağınık</p>
+                        <h4>Renk Paleti:</h4>
+                        <p>Beyaz çarşaflar, ahşap tonlar, altın detaylar</p>
+                        <h4>Müzik (Reels/TikTok):</h4>
+                        <p>Akustik, sakin, indie folk</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-visual">👨‍🍳</div>
+                <div class="concept-content">
+                    <h3 class="concept-title">Şefin Son Dokunuşu</h3>
+                    <div class="concept-details">
+                        <h4>Konsept:</h4>
+                        <p>Şefin terli alnı, odaklanmış bakışları, cımbızla son yerleştirme</p>
+                        <h4>Çekim Açısı:</h4>
+                        <p>Yakın plan (close-up), shallow depth of field</p>
+                        <h4>Işık:</h4>
+                        <p>Mutfak ışıkları, dramatik gölgeler</p>
+                        <h4>Kurgu:</h4>
+                        <p>7 kez düzeltme, hızlandırılmış, komik</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-visual">🧹</div>
+                <div class="concept-content">
+                    <h3 class="concept-title">Temizlik Koşusu</h3>
+                    <div class="concept-details">
+                        <h4>Konsept:</h4>
+                        <p>Housekeeping ekibinin VIP öncesi son 10 dakika koşturmacası</p>
+                        <h4>Çekim:</h4>
+                        <p>Handheld, hareketli, aksiyon kamerası</p>
+                        <h4>Kurgu:</h4>
+                        <p>Hızlı kesmeler, time-lapse bölümler</p>
+                        <h4>Ses:</h4>
+                        <p>Hızlı tempolu, komik efektler</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-visual">🌅</div>
+                <div class="concept-content">
+                    <h3 class="concept-title">Gün Doğumu Temizliği</h3>
+                    <div class="concept-details">
+                        <h4>Konsept:</h4>
+                        <p>Temizlik ekibi pencere silerken gün doğumu, siluet</p>
+                        <h4>Çekim:</h4>
+                        <p>Geniş açı, doğal ışık, altın saat</p>
+                        <h4>Duygu:</h4>
+                        <p>Huzurlu, şiirsel, emek odaklı</p>
+                        <h4>Müzik:</h4>
+                        <p>Enstrümantal, duygusal, piano</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-visual">🍽️</div>
+                <div class="concept-content">
+                    <h3 class="concept-title">Devrilmiş Tabağın Hikayesi</h3>
+                    <div class="concept-details">
+                        <h4>Konsept:</h4>
+                        <p>Tabağın düşüşü (slow-mo), sonra hızlı temizlik ve yenisinin hazırlanışı</p>
+                        <h4>Çekim:</h4>
+                        <p>Slow motion + normal speed karışık</p>
+                        <h4>Açı:</h4>
+                        <p>Multiple angles, dinamik</p>
+                        <h4>Mesaj:</h4>
+                        <p>"Hata yapmak insanidir, telafi etmek profesyonellik"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-card">
+                <div class="concept-visual">👥</div>
+                <div class="concept-content">
+                    <h3 class="concept-title">Eller</h3>
+                    <div class="concept-details">
+                        <h4>Konsept:</h4>
+                        <p>Farklı departmanlardan çalışanların elleri - işlerini yaparken</p>
+                        <h4>Çekim:</h4>
+                        <p>Makro, detay odaklı, siyah-beyaz</p>
+                        <h4>Bölümler:</h4>
+                        <p>Resepsiyon (klavye), mutfak (bıçak), temizlik (bez), spa (masaj)</p>
+                        <h4>Müzik:</h4>
+                        <p>Minimal, ritmik, iş sesleri</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hashtag Strategy -->
+    <section id="hashtags">
+        <div class="hashtag-section">
+            <h2 class="section-title">HASHTAG STRATEJİSİ</h2>
+            <p class="section-subtitle">Platformlara göre optimize edilmiş etiketler</p>
+
+            <h3 style="color: var(--gold); margin: 2rem 0 1rem; font-family: 'Playfair Display', serif;">Instagram (20-30 hashtag)</h3>
+            <div class="hashtag-cloud">
+                <span class="hashtag primary">#KusurluLüks</span>
+                <span class="hashtag primary">#GerçekLüks</span>
+                <span class="hashtag">#PerdeArkasi</span>
+                <span class="hashtag">#OtelHayati</span>
+                <span class="hashtag">#GorunmeyenEmek</span>
+                <span class="hashtag">#LüksOtel</span>
+                <span class="hashtag">#BoutiqueHotel</span>
+                <span class="hashtag">#HotelLife</span>
+                <span class="hashtag">#BehindTheScenes</span>
+                <span class="hashtag">#AuthenticLuxury</span>
+                <span class="hashtag">#RealMoments</span>
+                <span class="hashtag">#HotelStaff</span>
+                <span class="hashtag">#ImperfectlyPerfect</span>
+                <span class="hashtag">#LuxuryTravel</span>
+                <span class="hashtag">#TravelTurkey</span>
+                <span class="hashtag">#Hospitality</span>
+                <span class="hashtag">#ServiceExcellence</span>
+                <span class="hashtag">#HotelDesign</span>
+                <span class="hashtag">#TravelGram</span>
+                <span class="hashtag">#InstaHotel</span>
+            </div>
+
+            <h3 style="color: var(--gold); margin: 3rem 0 1rem; font-family: 'Playfair Display', serif;">TikTok (3-5 hashtag)</h3>
+            <div class="hashtag-cloud">
+                <span class="hashtag primary">#KusurluLüks</span>
+                <span class="hashtag primary">#OtelHayati</span>
+                <span class="hashtag">#BehindTheScenes</span>
+                <span class="hashtag">#HotelTok</span>
+                <span class="hashtag">#LuxuryTok</span>
+                <span class="hashtag">#DayInLife</span>
+                <span class="hashtag">#WorkTok</span>
+                <span class="hashtag">#TravelTok</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Caption Examples -->
+    <section id="captions">
+        <h2 class="section-title">ÖRNEK CAPTION'LAR</h2>
+        <p class="section-subtitle">Kullanıma hazır metin örnekleri</p>
+
+        <div class="caption-container">
+            <div class="caption-header">
+                <span class="caption-title">Perde Arkası - VIP Hazırlık</span>
+                <span class="caption-platform" style="background: var(--gold); color: var(--black); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.8rem;">Instagram Reels</span>
+            </div>
+            <div class="caption-text">
+                "VIP misafirimiz 1 saat erken geldi. ‍♀️<br><br>
+                Gördüğünüz mükemmellik, son 10 dakikanın eseri.<br><br>
+                Lüks, kaosun mükemmel yönetilmesidir. ✨<br><br>
+                #KusurluLüks #PerdeArkasi #OtelHayati #GorunmeyenEmek #LüksOtel #BehindTheScenes #HotelLife #AuthenticLuxury"
+            </div>
+        </div>
+
+        <div class="caption-container">
+            <div class="caption-header">
+                <span class="caption-title">Çalışan Hikayesi</span>
+                <span class="caption-platform" style="background: linear-gradient(45deg, #f09433, #dc2743); color: white; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.8rem;">Instagram Feed</span>
+            </div>
+            <div class="caption-text">
+                "Ayşe Hanım, 20 yıldır bizimle.<br><br>
+                İlk günündeki heyecanı hala gözlerinde.<br>
+                'Her oda, her misafir yeni bir hikaye' diyor.<br><br>
+                Otel bina değil, insanlardır. ❤️<br><br>
+                Bugün ona teşekkür ettiniz mi?<br><br>
+                #ÇalışanHikayeleri #KusurluLüks #İnsanHikayeleri #Sadakat #OtelAilesi #Hospitality #HotelStaff #Gratitude"
+            </div>
+        </div>
+
+        <div class="caption-container">
+            <div class="caption-header">
+                <span class="caption-title">Kusurlu An - Devrilen Kokteyl</span>
+                <span class="caption-platform" style="background: var(--black); color: white; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.8rem; border: 1px solid white;">TikTok</span>
+            </div>
+            <div class="caption-text">
+                "Havuz keyfi böyle de olabilir 😅🍹<br><br>
+                Önemli olan anın tadını çıkarmak!<br><br>
+                (Merak etmeyin, 2 dakikada yenisini hazırladık 😉)<br><br>
+                #KusurluLüks #TatilHalleri #Komik #OtelHayati #PoolSide #VacationMode #RealMoments #ImperfectlyPerfect"
+            </div>
+        </div>
+
+        <div class="caption-container">
+            <div class="caption-header">
+                <span class="caption-title">Neyi Göstermiyoruz?</span>
+                <span class="caption-platform" style="background: var(--gold); color: var(--black); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.8rem;">Instagram Carousel</span>
+            </div>
+            <div class="caption-text">
+                "Bu mükemmel görünen oda için:<br><br>
+                ✓ 3 saat temizlik<br>
+                ✓ 47 kez ütülenmiş çarşaflar<br>
+                ✓ 12 farklı kontrol<br>
+                ✓ 8 personelin emeği<br><br>
+                Lüks, görünmeyenin toplamıdır. ✨<br><br>
+                Kaydırın ve perde arkasını görün →<br><br>
+                #GorunmeyenEmek #KusurluLüks #DetaylardaLüks #PerdeArkasi #Emek #Mükemmeliyet #BehindTheScenes #LuxuryDetails"
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2 class="section-title">HAZIR MISINIZ?</h2>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>KUSURLU LÜKS © 2025 | Instagram & TikTok İçerik Takvimi</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">Her hafta 15+ içerik • 2 platform • Sınırsız etki by ERDINC</p>
+    </footer>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Week Tabs
+        function showWeek(weekNumber) {
+            // Hide all weeks
+            document.querySelectorAll('.week-content').forEach(week => {
+                week.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.week-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected week
+            document.getElementById('week' + weekNumber).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Scroll Animation Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animatable elements
+        document.querySelectorAll('.section-title, .section-subtitle, .strategy-card, .calendar-container, .concept-card, .hashtag-section, .caption-container, .cta-section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add staggered animation delay
+        document.querySelectorAll('.day-card').forEach((card, index) => {
+            card.style.transitionDelay = (index * 0.05) + 's';
+        });
+
+        document.querySelectorAll('.concept-card').forEach((card, index) => {
+            card.style.transitionDelay = (index * 0.1) + 's';
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('header');
+            header.style.transform = `translateY(${scrolled * 0.3}px)`;
+            header.style.opacity = 1 - (scrolled / 600);
+        });
+    </script>
+</body>
+</html>
